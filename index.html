@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حسام عبدالمعز كمال | Hossam Abdelmoez Kamal - Digital CV</title>
+    
+    <!-- Google Fonts: Cairo for Arabic & Plus Jakarta Sans for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- QRCode.js Library for Instant Scannable QR Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#060B19',
+                            900: '#0B192C',
+                            800: '#162844',
+                            700: '#243B61'
+                        },
+                        gold: {
+                            400: '#E2B842',
+                            500: '#C59B27',
+                            600: '#A37E1B'
+                        }
+                    },
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Dynamic Font Switching based on Document Direction */
+        html[dir="rtl"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+        html[dir="ltr"] body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Subtle Glassmorphism & Executive Gradients */
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #C59B27 0%, #E2B842 50%, #A37E1B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-glow:hover {
+            box-shadow: 0 10px 30px -10px rgba(197, 155, 39, 0.25);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B192C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C59B27;
+            border-radius: 9999px;
+        }
+
+        /* QR Code Container Styling */
+        #qrcode img, #qrcode canvas, #cardQrFront img, #cardQrFront canvas {
+            margin: 0 auto;
+            border-radius: 0.5rem;
+        }
+
+        /* 3D Flip Card Styling for Luxury Business Card */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Print Stylesheet for Clean A4 PDF Export */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+                font-size: 11pt !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            section {
+                padding-top: 0.85rem !important;
+                padding-bottom: 0.85rem !important;
+                page-break-inside: avoid;
+            }
+            .shadow-xl, .shadow-2xl, .shadow-lg, .shadow-md {
+                box-shadow: none !important;
+            }
+            .bg-navy-900, .bg-navy-800, .dark\:bg-navy-900, .dark\:bg-navy-800 {
+                background: #ffffff !important;
+                color: #111827 !important;
+                border: 1px solid #e5e7eb !important;
+            }
+            .text-white, .dark\:text-white, .text-slate-300, .dark\:text-slate-300 {
+                color: #111827 !important;
+            }
+            .gold-gradient-text {
+                -webkit-text-fill-color: #92400e !important;
+                color: #92400e !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 selection:bg-gold-500 selection:text-navy-950 overflow-x-hidden">
+
+    <!-- Toast Notification Banner (Replaces alert()) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-navy-900 dark:bg-slate-800 text-white border border-gold-500/40 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-gold-400 text-lg"></i>
+            <span id="toast-msg" class="text-sm font-medium">تم التنفيذ بنجاح</span>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-navy-900/85 glass-card border-b border-slate-200/80 dark:border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand / Monogram -->
+            <a href="#top" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-navy-900 to-navy-800 dark:from-gold-500 dark:to-gold-600 flex items-center justify-center text-gold-400 dark:text-navy-950 font-extrabold text-lg shadow-md group-hover:scale-105 transition-transform">
+                    HK
+                </div>
+                <div class="hidden sm:block">
+                    <p class="font-bold text-sm text-navy-900 dark:text-white leading-tight" data-i18n="navName">حسام عبدالمعز كمال</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="navRole">سكرتير تنفيذي ومسؤول مواقع</p>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                <a href="#about" class="hover:text-gold-600 dark:hover:text-gold-400 transition-colors" data-i18n="navAbout">نبذة عني</a>
+                <a href="#experience" class="hover:text-gold-600 dark:hover:text-gold-400 transition-colors" data-i18n="navExp">الخبرات العملية</a>
+                <a href="#skills" class="hover:text-gold-600 dark:hover:text-gold-400 transition-colors" data-i18n="navSkills">المهارات والأنظمة</a>
+                <a href="#education" class="hover:text-gold-600 dark:hover:text-gold-400 transition-colors" data-i18n="navEdu">المؤهلات والدورات</a>
+                <a href="#qr-card" class="hover:text-gold-600 dark:hover:text-gold-400 transition-colors flex items-center gap-1.5 text-gold-600 dark:text-gold-400">
+                    <i class="fa-solid fa-id-card-clip"></i>
+                    <span data-i18n="navQr">البزنس كارد و QR</span>
+                </a>
+            </nav>
+
+            <!-- Action Controls: Language Toggle, Theme Toggle, Print -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Language Switcher -->
+                <button id="langToggle" onclick="toggleLanguage()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-navy-800 dark:hover:bg-navy-700 text-navy-900 dark:text-gold-400 font-bold text-xs sm:text-sm border border-slate-200 dark:border-slate-700 transition-all flex items-center gap-2 cursor-pointer" title="Switch Language">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="langLabel">English</span>
+                </button>
+
+                <!-- Dark/Light Theme Toggle -->
+                <button id="themeToggle" onclick="toggleTheme()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-navy-800 dark:hover:bg-navy-700 text-slate-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition-all cursor-pointer" aria-label="Toggle Dark Mode">
+                    <i id="themeIcon" class="fa-solid fa-moon text-base"></i>
+                </button>
+
+                <!-- Print / Save PDF Button -->
+                <button onclick="window.print()" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 dark:bg-gold-500 dark:hover:bg-gold-400 text-white dark:text-navy-950 font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span data-i18n="btnPrint">طباعة / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+        <!-- HERO SECTION -->
+        <section id="about" class="relative rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white p-6 sm:p-10 lg:p-12 shadow-2xl border border-slate-800 overflow-hidden">
+            <!-- Decorative Ambient Orbs -->
+            <div class="absolute -top-24 -end-24 w-72 h-72 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -start-24 w-72 h-72 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Profile Avatar & Quick Status -->
+                <div class="lg:col-span-4 flex flex-col items-center text-center">
+                    <div class="relative group">
+                        <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full p-1.5 bg-gradient-to-tr from-gold-600 via-gold-400 to-amber-200 shadow-2xl">
+                            <div class="w-full h-full rounded-full bg-navy-900 flex flex-col items-center justify-center overflow-hidden relative border-2 border-navy-950">
+                                <!-- Personal Portrait Photo (photo.jpg) with clean SVG monogram fallback -->
+                                <img id="profileImg" src="photo.jpg" alt="حسام عبدالمعز كمال - Hossam Abdelmoez Kamal" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" onerror="handleProfileImageError()">
+                                <div id="profileMonogram" class="hidden flex-col items-center justify-center p-4">
+                                    <svg class="w-20 h-20 mb-1" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="50" cy="50" r="46" stroke="#E2B842" stroke-width="3" fill="#162844"/>
+                                        <text x="50" y="58" text-anchor="middle" fill="#E2B842" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="32">HK</text>
+                                    </svg>
+                                    <span class="text-[11px] tracking-widest uppercase text-gold-400/90 font-bold">Hossam Kamal</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Upload / Change Local Photo Quick Helper -->
+                        <label for="photoUploadInput" class="absolute bottom-9 end-2 w-9 h-9 rounded-full bg-gold-500 hover:bg-gold-400 text-navy-950 flex items-center justify-center shadow-lg cursor-pointer transition-transform hover:scale-110 no-print" title="اختيار أو تغيير الصورة الشخصية / Upload Photo">
+                            <i class="fa-solid fa-camera text-sm"></i>
+                            <input type="file" id="photoUploadInput" accept="image/*" class="hidden" onchange="previewLocalPhoto(event)">
+                        </label>
+                        <!-- Availability Badge -->
+                        <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span data-i18n="locationBadge">السالمية، الكويت • متاح للتواصل المهني</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Text & CTAs -->
+                <div class="lg:col-span-8 text-center lg:text-start space-y-5">
+                    <div class="inline-flex flex-wrap justify-center lg:justify-start gap-2">
+                        <span class="px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-bold" data-i18n="badge1">سكرتير تنفيذي</span>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-bold" data-i18n="badge2">مسؤول مواقع إلكترونية</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-700/60 border border-slate-600 text-slate-200 text-xs font-bold" data-i18n="badge3">مسؤول تحصيل قضائي</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        <span class="gold-gradient-text" data-i18n="fullName">حسام عبدالمعز كمال</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl" data-i18n="summaryText">
+                        محترف منظم ذو خبرة تتجاوز 8 سنوات في دولة الكويت في مجالات السكرتارية التنفيذية، وإدارة المواقع الإلكترونية، والمتابعة القانونية والتحصيل القضائي. أمتلك كفاءة عالية في العمل على برنامج (صلاح الجاسم) وتنسيق العمليات الإدارية والرقمية بدقة واحترافية لدعم نمو المؤسسات.
+                    </p>
+
+                    <!-- Quick Contact Pills -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-1 text-xs sm:text-sm text-slate-300">
+                        <a href="tel:+96551651302" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors" dir="ltr">
+                            <i class="fa-solid fa-phone text-gold-400"></i>
+                            <span>+965 51651302</span>
+                        </a>
+                        <a href="mailto:hossmabdelazez@gmail.com" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+                            <i class="fa-solid fa-envelope text-gold-400"></i>
+                            <span>hossmabdelazez@gmail.com</span>
+                        </a>
+                        <span class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10">
+                            <i class="fa-solid fa-location-dot text-gold-400"></i>
+                            <span data-i18n="shortAddress">السالمية، حولي - الكويت</span>
+                        </span>
+                    </div>
+
+                    <!-- Primary CTA Buttons -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-3 no-print">
+                        <a href="https://wa.me/96551651302" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/30 transition-all flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span data-i18n="ctaWhatsapp">تواصل عبر واتساب</span>
+                        </a>
+                        <a href="#qr-card" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-extrabold text-sm shadow-lg shadow-gold-500/20 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-id-card-clip text-base"></i>
+                            <span data-i18n="ctaQr">البزنس كارد و QR Code</span>
+                        </a>
+                        <button onclick="downloadVCard()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-address-card text-gold-400"></i>
+                            <span data-i18n="ctaVcard">حفظ الرقم (vCard)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEY HIGHLIGHTS / STATS BAR -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm gold-border-glow transition-all">
+                <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-600 dark:text-gold-400 flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-briefcase text-lg"></i>
+                </div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white">+8</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-1" data-i18n="stat1">سنوات خبرة في الكويت</p>
+            </div>
+
+            <div class="bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm gold-border-glow transition-all">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-scale-balanced text-lg"></i>
+                </div>
+                <p class="text-lg sm:text-xl font-extrabold text-navy-900 dark:text-white" data-i18n="stat2Title">نظام صلاح الجاسم</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-1" data-i18n="stat2Desc">إدارة الملفات والقضايا باحترافية</p>
+            </div>
+
+            <div class="bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm gold-border-glow transition-all">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-laptop-code text-lg"></i>
+                </div>
+                <p class="text-lg sm:text-xl font-extrabold text-navy-900 dark:text-white" data-i18n="stat3Title">إدارة المواقع</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-1" data-i18n="stat3Desc">تحديث المحتوى، الأخبار، والمنتجات</p>
+            </div>
+
+            <div class="bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm gold-border-glow transition-all">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-building-columns text-lg"></i>
+                </div>
+                <p class="text-lg sm:text-xl font-extrabold text-navy-900 dark:text-white" data-i18n="stat4Title">التحصيل القضائي</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-1" data-i18n="stat4Desc">خبرة مع البنوك وشركات الاتصالات</p>
+            </div>
+        </section>
+
+        <!-- WORK EXPERIENCE TIMELINE -->
+        <section id="experience" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400" data-i18n="expSub">المسيرة المهنية</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white mt-1" data-i18n="expTitle">الخبرات العملية</h2>
+                </div>
+                <!-- Sector Filter Pills -->
+                <div class="flex flex-wrap gap-2 no-print">
+                    <button onclick="filterExperience('all')" class="exp-filter active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white dark:bg-gold-500 dark:text-navy-950 transition-all cursor-pointer" data-filter="all" data-i18n="filterAll">الكل (5)</button>
+                    <button onclick="filterExperience('legal')" class="exp-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-gold-500 transition-all cursor-pointer" data-filter="legal" data-i18n="filterLegal">القانونية والتحصيل</button>
+                    <button onclick="filterExperience('web')" class="exp-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-gold-500 transition-all cursor-pointer" data-filter="web" data-i18n="filterWeb">إدارة المواقع</button>
+                </div>
+            </div>
+
+            <!-- Experience Cards Container -->
+            <div id="experienceList" class="space-y-5"></div>
+        </section>
+
+        <!-- SKILLS & SYSTEMS SECTION -->
+        <section id="skills" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Core Technical & Administrative Skills -->
+            <div class="lg:col-span-7 bg-white dark:bg-navy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400" data-i18n="skillsSub">الكفاءات والأنظمة</span>
+                    <h2 class="text-2xl font-extrabold text-navy-900 dark:text-white mt-1" data-i18n="skillsTitle">المهارات المهنية والتقنية</h2>
+                </div>
+
+                <div id="skillsGrid" class="space-y-4"></div>
+            </div>
+
+            <!-- Personal Details & Languages Card -->
+            <div class="lg:col-span-5 space-y-6">
+                <!-- Personal Information -->
+                <div class="bg-white dark:bg-navy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center">
+                            <i class="fa-solid fa-id-card text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy-900 dark:text-white" data-i18n="personalTitle">المعلومات الشخصية</h3>
+                    </div>
+
+                    <div class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                        <div class="py-3 flex justify-between items-center">
+                            <span class="text-slate-500 dark:text-slate-400" data-i18n="lblDob">تاريخ الميلاد</span>
+                            <span class="font-bold text-navy-900 dark:text-white" dir="ltr">01 / 01 / 1993</span>
+                        </div>
+                        <div class="py-3 flex justify-between items-center">
+                            <span class="text-slate-500 dark:text-slate-400" data-i18n="lblNat">الجنسية</span>
+                            <span class="font-bold text-navy-900 dark:text-white" data-i18n="valNat">مصري</span>
+                        </div>
+                        <div class="py-3 flex justify-between items-center">
+                            <span class="text-slate-500 dark:text-slate-400" data-i18n="lblMarital">الحالة الاجتماعية</span>
+                            <span class="font-bold text-navy-900 dark:text-white" data-i18n="valMarital">متزوج</span>
+                        </div>
+                        <div class="py-3 flex justify-between items-center">
+                            <span class="text-slate-500 dark:text-slate-400" data-i18n="lblAddress">العنوان</span>
+                            <span class="font-bold text-navy-900 dark:text-white" data-i18n="valAddress">السالمية، حولي - الكويت</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div class="bg-white dark:bg-navy-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                            <i class="fa-solid fa-language text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy-900 dark:text-white" data-i18n="langTitle">اللغات</h3>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span data-i18n="langAr">اللغة العربية</span>
+                                <span class="text-gold-600 dark:text-gold-400" data-i18n="langArLevel">اللغة الأم (100%)</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-gold-600 to-gold-400 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span data-i18n="langEn">اللغة الإنجليزية</span>
+                                <span class="text-blue-600 dark:text-blue-400" data-i18n="langEnLevel">جيد جداً (مهني)</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-blue-600 to-blue-400 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION & RELEVANT COURSES -->
+        <section id="education" class="space-y-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400" data-i18n="eduSub">التأهيل الأكاديمي والتدريبي</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white mt-1" data-i18n="eduTitle">المؤهلات العلمية والدورات التدريبية</h2>
+            </div>
+
+            <div id="educationGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- EXECUTIVE LUXURY BUSINESS CARD STUDIO & LIVE QR GENERATOR -->
+        <section id="qr-card" class="rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white p-6 sm:p-10 border border-slate-800 shadow-2xl no-print space-y-10">
+            <!-- Header & URL Link Sync Bar -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-bold">
+                        <i class="fa-solid fa-crown"></i>
+                        <span data-i18n="qrBadge">استوديو البزنس كارد التنفيذي ورابط الهاتف المباشر</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight" data-i18n="qrHeading">
+                        بطاقة أعمالك الفاخرة (Business Card) + كود QR للموقع
+                    </h2>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="qrDesc">
+                        كود الـ QR مبرمج ليعمل تلقائياً مع رابط موقعك الحقيقي بمجرد رفعه على الإنترنت (مثل Netlify) ويفتح مباشرة على أي هاتف بمجرد مسحه بالكاميرا. يمكنك تقليب البطاقة لمعاينة الوجه والظهر، أو تحميلها كصورة عالية الجودة (PNG) جاهزة للطباعة أو الإرسال عبر واتساب.
+                    </p>
+
+                    <!-- Live URL Input to Update QR Code Dynamically -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-3">
+                        <label for="customUrlInput" class="block text-xs font-bold text-gold-400" data-i18n="qrInputLabel">
+                            رابط الموقع المباشر (يتحدث تلقائياً عند الرفع على الاستضافة أو أدخل رابطك هنا):
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input type="url" id="customUrlInput" placeholder="https://hossam-kamal-cv.netlify.app" class="flex-1 px-4 py-2.5 rounded-xl bg-navy-950/80 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-500" dir="ltr">
+                            <button onclick="updateQRCode()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm transition-all cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-rotate me-1.5"></i>
+                                <span data-i18n="qrUpdateBtn">تحديث الرابط والكود</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standalone Quick Scan QR Pass -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="bg-white text-navy-950 p-5 rounded-3xl shadow-2xl border-2 border-gold-500 max-w-xs w-full text-center space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-navy-800">Mobile Web Link QR</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 text-[10px] font-bold">Scan to Open</span>
+                        </div>
+                        <div class="p-2.5 bg-slate-50 rounded-2xl border border-slate-200/80 flex items-center justify-center">
+                            <div id="qrcode"></div>
+                        </div>
+                        <p class="text-xs font-bold text-slate-600" data-i18n="scanHint">امسح الكود بكاميرا الهاتف لفتح الموقع مباشرة</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LUXURY INTERACTIVE BUSINESS CARD (FRONT & BACK) -->
+            <div class="border-t border-white/10 pt-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-address-card"></i>
+                            <span data-i18n="bizCardTitle">معاينة البزنس كارد التنفيذي (وجه وظهر)</span>
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1" data-i18n="bizCardSub">اضغط على البطاقة لتقليبها بين الوجه الأمامي والخلفي، أو حمّل التصميم جاهزاً</p>
+                    </div>
+
+                    <!-- Flip & Download Controls -->
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="flipBusinessCard()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-repeat text-gold-400"></i>
+                            <span data-i18n="btnFlipCard">تقليب البطاقة (وجه / ظهر)</span>
+                        </button>
+                        <button onclick="downloadLuxuryBusinessCard()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-file-image"></i>
+                            <span data-i18n="btnDownloadCard">تحميل البزنس كارد (PNG)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive 3D Business Card Container -->
+                <div class="flex justify-center py-2">
+                    <div class="perspective-1000 w-full max-w-xl cursor-pointer" onclick="flipBusinessCard()">
+                        <div id="businessCardInner" class="relative w-full h-64 sm:h-72 transform-style-3d">
+                            
+                            <!-- CARD FRONT: Executive Obsidian & Gold -->
+                            <div class="absolute inset-0 backface-hidden rounded-3xl bg-gradient-to-br from-[#060B19] via-[#0B192C] to-[#162844] border-2 border-gold-500/70 p-6 sm:p-8 shadow-2xl flex flex-col justify-between overflow-hidden" dir="ltr">
+                                <!-- Subtle Gold Accent Line & Glow -->
+                                <div class="absolute top-0 right-0 w-40 h-40 bg-gold-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                                <div class="absolute bottom-0 left-0 w-full h-1.5 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600"></div>
+
+                                <!-- Top Row: Monogram + Arabic Name -->
+                                <div class="flex items-start justify-between gap-4 relative z-10">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 font-extrabold text-xl flex items-center justify-center shadow-lg">
+                                            HK
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] uppercase tracking-[0.2em] text-gold-400 font-bold block">Executive Profile</span>
+                                            <span class="text-xs text-slate-400">Kuwait • السالمية</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-right font-arabic" dir="rtl">
+                                        <p class="text-base sm:text-lg font-extrabold text-gold-400 leading-tight">حسام عبدالمعز كمال</p>
+                                        <p class="text-[11px] text-slate-300 mt-0.5">سكرتير تنفيذي ومسؤول مواقع إلكترونية</p>
+                                    </div>
+                                </div>
+
+                                <!-- Middle Row: English Name & Title -->
+                                <div class="relative z-10 my-auto">
+                                    <h4 class="text-xl sm:text-2xl font-extrabold text-white tracking-wide">HOSSAM ABDELMOEZ KAMAL</h4>
+                                    <p class="text-xs sm:text-sm font-semibold text-gold-400 mt-1">Executive Secretary & Website Administrator</p>
+                                </div>
+
+                                <!-- Bottom Row: Contact Details -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300 border-t border-white/10 pt-3 relative z-10">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-phone text-gold-400"></i>
+                                        <span class="font-semibold">+965 51651302</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 sm:justify-end">
+                                        <i class="fa-solid fa-envelope text-gold-400"></i>
+                                        <span class="font-semibold truncate">hossmabdelazez@gmail.com</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CARD BACK: Scannable QR Code & Quick Action -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-gradient-to-br from-[#060B19] via-[#0B192C] to-[#162844] border-2 border-gold-500 p-6 sm:p-8 shadow-2xl flex items-center justify-between gap-6 overflow-hidden" dir="ltr">
+                                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600"></div>
+                                
+                                <div class="space-y-2.5 flex-1">
+                                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-[11px] font-bold">
+                                        <i class="fa-solid fa-globe"></i>
+                                        <span>DIGITAL PORTFOLIO & CV</span>
+                                    </div>
+                                    <h4 class="text-lg sm:text-xl font-extrabold text-white leading-snug">Scan to View Digital CV</h4>
+                                    <p class="text-xs text-slate-300 font-arabic leading-relaxed" dir="rtl">
+                                        امسح الرمز بكاميرا الهاتف لاستعراض السيرة الذاتية التفاعلية وحفظ بيانات التواصل مباشرة.
+                                    </p>
+                                    <p id="cardUrlDisplay" class="text-[11px] text-gold-400 font-mono truncate pt-1">https://hossam-kamal-cv.netlify.app</p>
+                                </div>
+
+                                <!-- QR Code Box on Card Back -->
+                                <div class="bg-white p-3 rounded-2xl shadow-xl border-2 border-gold-400 shrink-0">
+                                    <div id="cardQrFront"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons Row -->
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="downloadQRImage()" class="px-5 py-3 rounded-xl bg-white text-navy-950 hover:bg-slate-100 font-extrabold text-sm transition-all flex items-center gap-2 cursor-pointer shadow-lg">
+                        <i class="fa-solid fa-qrcode text-gold-600"></i>
+                        <span data-i18n="qrDownloadBtn">تحميل كود QR منفصل (PNG)</span>
+                    </button>
+                    <button onclick="copyProfileLink()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-link text-gold-400"></i>
+                        <span data-i18n="qrCopyBtn">نسخ رابط الموقع</span>
+                    </button>
+                    <button onclick="downloadVCard()" class="px-5 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-address-book"></i>
+                        <span data-i18n="qrVcardBtn">تنزيل جهة الاتصال (.vcf)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hidden Canvas used to render the High-Res Printable Business Card PNG -->
+    <canvas id="bizCardExportCanvas" width="1050" height="600" class="hidden"></canvas>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-navy-900/50 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p data-i18n="footerCopy">© 2026 حسام عبدالمعز كمال — جميع الحقوق محفوظة.</p>
+            <div class="flex items-center gap-4 no-print">
+                <a href="https://wa.me/96551651302" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition-colors flex items-center gap-1.5 font-semibold">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="mailto:hossmabdelazez@gmail.com" class="hover:text-gold-500 transition-colors flex items-center gap-1.5 font-semibold">
+                    <i class="fa-solid fa-envelope text-base"></i>
+                    <span>Email</span>
+                </a>
+                <button onclick="window.print()" class="hover:text-blue-500 transition-colors flex items-center gap-1.5 font-semibold cursor-pointer">
+                    <i class="fa-solid fa-print text-base"></i>
+                    <span data-i18n="footerPrint">طباعة السيرة</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Logic & Bilingual Data -->
+    <script>
+        // Current Application State
+        let currentLang = 'ar';
+        let currentFilter = 'all';
+        let qrInstance = null;
+        let cardQrInstance = null;
+        let isCardFlipped = false;
+        const DEFAULT_FALLBACK_URL = "https://hossam-kamal-cv.netlify.app";
+
+        // Comprehensive Bilingual Dictionary
+        const i18n = {
+            ar: {
+                navName: "حسام عبدالمعز كمال",
+                navRole: "سكرتير تنفيذي ومسؤول مواقع",
+                navAbout: "نبذة عني",
+                navExp: "الخبرات العملية",
+                navSkills: "المهارات والأنظمة",
+                navEdu: "المؤهلات والدورات",
+                navQr: "البزنس كارد و QR",
+                btnPrint: "طباعة / PDF",
+                locationBadge: "السالمية، الكويت • متاح للتواصل المهني",
+                badge1: "سكرتير تنفيذي",
+                badge2: "مسؤول مواقع إلكترونية",
+                badge3: "مسؤول تحصيل قضائي",
+                fullName: "حسام عبدالمعز كمال",
+                summaryText: "محترف منظم ذو خبرة تتجاوز 8 سنوات في دولة الكويت في مجالات السكرتارية التنفيذية، وإدارة المواقع الإلكترونية، والمتابعة القانونية والتحصيل القضائي. أمتلك كفاءة عالية في العمل على برنامج (صلاح الجاسم) وتنسيق العمليات الإدارية والرقمية بدقة واحترافية لدعم نمو المؤسسات.",
+                shortAddress: "السالمية، حولي - الكويت",
+                ctaWhatsapp: "تواصل عبر واتساب",
+                ctaQr: "البزنس كارد و QR Code",
+                ctaVcard: "حفظ الرقم (vCard)",
+                stat1: "سنوات خبرة في الكويت",
+                stat2Title: "نظام صلاح الجاسم",
+                stat2Desc: "إدارة الملفات والقضايا باحترافية",
+                stat3Title: "إدارة المواقع",
+                stat3Desc: "تحديث المحتوى، الأخبار، والمنتجات",
+                stat4Title: "التحصيل القضائي",
+                stat4Desc: "خبرة مع البنوك وشركات الاتصالات",
+                expSub: "المسيرة المهنية",
+                expTitle: "الخبرات العملية",
+                filterAll: "الكل (5)",
+                filterLegal: "القانونية والتحصيل",
+                filterWeb: "إدارة المواقع",
+                skillsSub: "الكفاءات والأنظمة",
+                skillsTitle: "المهارات المهنية والتقنية",
+                personalTitle: "المعلومات الشخصية",
+                lblDob: "تاريخ الميلاد",
+                lblNat: "الجنسية",
+                valNat: "مصري",
+                lblMarital: "الحالة الاجتماعية",
+                valMarital: "متزوج",
+                lblAddress: "العنوان",
+                valAddress: "السالمية، حولي - الكويت",
+                langTitle: "اللغات",
+                langAr: "اللغة العربية",
+                langArLevel: "اللغة الأم (100%)",
+                langEn: "اللغة الإنجليزية",
+                langEnLevel: "جيد جداً (85%)",
+                eduSub: "التأهيل الأكاديمي والتدريبي",
+                eduTitle: "المؤهلات العلمية والدورات التدريبية",
+                qrBadge: "استوديو البزنس كارد التنفيذي ورابط الهاتف المباشر",
+                qrHeading: "بطاقة أعمالك الفاخرة (Business Card) + كود QR للموقع",
+                qrDesc: "كود الـ QR مبرمج ليعمل تلقائياً مع رابط موقعك الحقيقي بمجرد رفعه على الإنترنت (مثل Netlify) ويفتح مباشرة على أي هاتف بمجرد مسحه بالكاميرا. يمكنك تقليب البطاقة لمعاينة الوجه والظهر، أو تحميلها كصورة عالية الجودة (PNG) جاهزة للطباعة أو الإرسال عبر واتساب.",
+                qrInputLabel: "رابط الموقع المباشر (يتحدث تلقائياً عند الرفع على الاستضافة أو أدخل رابطك هنا):",
+                qrUpdateBtn: "تحديث الرابط والكود",
+                scanHint: "امسح الكود بكاميرا الهاتف لفتح الموقع مباشرة",
+                bizCardTitle: "معاينة البزنس كارد التنفيذي (وجه وظهر)",
+                bizCardSub: "اضغط على البطاقة لتقليبها بين الوجه الأمامي والخلفي، أو حمّل التصميم جاهزاً",
+                btnFlipCard: "تقليب البطاقة (وجه / ظهر)",
+                btnDownloadCard: "تحميل البزنس كارد (PNG)",
+                qrDownloadBtn: "تحميل كود QR منفصل (PNG)",
+                qrCopyBtn: "نسخ رابط الموقع",
+                qrVcardBtn: "تنزيل جهة الاتصال (.vcf)",
+                footerCopy: "© 2026 حسام عبدالمعز كمال — جميع الحقوق محفوظة.",
+                footerPrint: "طباعة السيرة",
+                toastCopied: "تم نسخ رابط الموقع إلى الحافظة بنجاح!",
+                toastQrUpdated: "تم تحديث البزنس كارد ورمز الـ QR بالرابط الجديد!",
+                toastQrDownloaded: "جاري تحميل صورة QR Code عالية الدقة...",
+                toastCardDownloaded: "تم تحميل صورة البزنس كارد الاحترافية بنجاح!",
+                toastVcardDownloaded: "تم تنزيل بطاقة جهة الاتصال (.vcf) بنجاح!",
+                toastPhotoUpdated: "تم تحديث وحفظ صورتك الشخصية بنجاح!"
+            },
+            en: {
+                navName: "Hossam Abdelmoez Kamal",
+                navRole: "Executive Secretary & Web Admin",
+                navAbout: "About",
+                navExp: "Experience",
+                navSkills: "Skills & Systems",
+                navEdu: "Education",
+                navQr: "Business Card & QR",
+                btnPrint: "Print / PDF",
+                locationBadge: "Salmiya, Kuwait • Open to Opportunities",
+                badge1: "Executive Secretary",
+                badge2: "Website Administrator",
+                badge3: "Legal Debt Collection Specialist",
+                fullName: "Hossam Abdelmoez Kamal",
+                summaryText: "Highly organized and results-driven professional with 8+ years of experience in Kuwait across Executive Secretarial duties, Website Administration, Legal Operations, and Judicial Debt Collection. Expert in the Salah Al-Jassim legal management system, streamlining workflows and digital operations for organizational growth.",
+                shortAddress: "Salmiya, Hawally - Kuwait",
+                ctaWhatsapp: "Chat on WhatsApp",
+                ctaQr: "Business Card & QR",
+                ctaVcard: "Save Contact (vCard)",
+                stat1: "Years Experience in Kuwait",
+                stat2Title: "Salah Al-Jassim System",
+                stat2Desc: "Legal Case & File Tracking Expert",
+                stat3Title: "Web Administration",
+                stat3Desc: "CMS, News, Rulings & E-Commerce",
+                stat4Title: "Judicial Collection",
+                stat4Desc: "Banks & Telecom Portfolios",
+                expSub: "Career Track Record",
+                expTitle: "Work Experience",
+                filterAll: "All Roles (5)",
+                filterLegal: "Legal & Collection",
+                filterWeb: "Website Admin",
+                skillsSub: "Core Competencies",
+                skillsTitle: "Technical & Administrative Skills",
+                personalTitle: "Personal Details",
+                lblDob: "Date of Birth",
+                lblNat: "Nationality",
+                valNat: "Egyptian",
+                lblMarital: "Marital Status",
+                valMarital: "Married",
+                lblAddress: "Address",
+                valAddress: "Salmiya, Hawally - Kuwait",
+                langTitle: "Languages",
+                langAr: "Arabic",
+                langArLevel: "Native (100%)",
+                langEn: "English",
+                langEnLevel: "Very Good (85%)",
+                eduSub: "Academic & Training Background",
+                eduTitle: "Education & Relevant Courses",
+                qrBadge: "Executive Business Card Studio & Live Mobile Link",
+                qrHeading: "Your Luxury Business Card + Scannable Website QR",
+                qrDesc: "Your QR code automatically encodes your live website link once hosted (e.g., on Netlify) so anyone scanning it with their phone camera opens your portfolio immediately. Flip the card below to inspect front & back, or download a print-ready PNG.",
+                qrInputLabel: "Live Website Link (Auto-detected when hosted, or paste custom URL):",
+                qrUpdateBtn: "Update QR",
+                scanHint: "Scan to view Digital CV directly on mobile",
+                bizCardTitle: "Interactive Executive Business Card (Front & Back)",
+                bizCardSub: "Click the card to flip between Front & Back, or download print-ready PNG",
+                btnFlipCard: "Flip Card (Front / Back)",
+                btnDownloadCard: "Download Business Card (PNG)",
+                qrDownloadBtn: "Download QR (PNG)",
+                qrCopyBtn: "Copy Website Link",
+                qrVcardBtn: "Download vCard (.vcf)",
+                footerCopy: "© 2026 Hossam Abdelmoez Kamal — All Rights Reserved.",
+                footerPrint: "Print CV",
+                toastCopied: "Website link copied to clipboard!",
+                toastQrUpdated: "Business Card & QR Code updated with new URL!",
+                toastQrDownloaded: "Downloading high-resolution QR PNG...",
+                toastCardDownloaded: "Print-ready Business Card PNG downloaded!",
+                toastVcardDownloaded: "Contact vCard (.vcf) downloaded!",
+                toastPhotoUpdated: "Profile photo updated and saved!"
+            }
+        };
+
+        // Structured Work Experience Data (AR & EN)
+        const experiences = [
+            {
+                id: 1,
+                categories: ['legal', 'web'],
+                current: true,
+                period: { ar: "يونيو 2024 - الآن", en: "June 2024 - Present" },
+                role: { ar: "سكرتير تنفيذي / مسؤول الموقع الإلكتروني", en: "Executive Secretary / Website Administrator" },
+                company: { ar: "مجموعة الحق القانونية", en: "Al-Haq Legal Group" },
+                tasks: {
+                    ar: [
+                        "متابعة حركة سير الملفات داخل المكتب على برنامج (صلاح الجاسم) مع مختلف الأقسام ومناديب المحاكم.",
+                        "تنسيق وتنظيم الموقع الإلكتروني للمكتب ورفع جديد الأخبار والأحكام القضائية بانتظام.",
+                        "رفع الصحف أونلاين، وترسيم إجراءات التنفيذ، ومتابعة البريد الإلكتروني الرسمي."
+                    ],
+                    en: [
+                        "Tracking internal file movements on the Salah Al-Jassim system across departments and court representatives.",
+                        "Coordinating and organizing the firm's official website and publishing latest news and judicial rulings.",
+                        "Uploading legal newspapers online, outlining execution procedures, and managing official email follow-ups."
+                    ]
+                }
+            },
+            {
+                id: 2,
+                categories: ['web'],
+                current: false,
+                period: { ar: "يوليو 2023 - مايو 2024", en: "July 2023 - May 2024" },
+                role: { ar: "مسؤول الموقع الإلكتروني", en: "Website Administrator" },
+                company: { ar: "شركة إتش آند إس للإلكترونيات", en: "H&S Electronics Company" },
+                tasks: {
+                    ar: [
+                        "إضافة المنتجات الجديدة والمواصفات الفنية على موقع الشركة وتنسيق الموقع وتحسينه بصفة مستمرة.",
+                        "متابعة طلبات العملاء الإلكترونية والتنسيق المباشر مع قسم خدمة العملاء لضمان سرعة التوصيل."
+                    ],
+                    en: [
+                        "Adding new products and technical details to the company website with continuous coordination and improvement.",
+                        "Following up on customer orders and coordinating directly with customer service to ensure timely delivery."
+                    ]
+                }
+            },
+            {
+                id: 3,
+                categories: ['legal'],
+                current: false,
+                period: { ar: "مارس 2023 - يونيو 2023", en: "March 2023 - June 2023" },
+                role: { ar: "سكرتير بالإدارة القانونية", en: "Legal Department Secretary" },
+                company: { ar: "شركة العزيزية الدولية العقارية", en: "Al-Aziziya International Real Estate Company" },
+                tasks: {
+                    ar: [
+                        "تنظيم العمل وتوزيع المهام ومتابعة قضايا الشركة مع مكاتب المحاماة وتسجيل المستجدات على برنامج صلاح الجاسم.",
+                        "إعداد ونشر المراسلات والمذكرات والنماذج الإدارية والمتابعة مع الأرشيف والبريد الإلكتروني."
+                    ],
+                    en: [
+                        "Organizing work, assigning tasks, and following up company lawsuits with law firms while logging updates on the Salah Al-Jassim system.",
+                        "Preparing correspondence, memos, and official forms while managing archiving and corporate emails."
+                    ]
+                }
+            },
+            {
+                id: 4,
+                categories: ['legal'],
+                current: false,
+                period: { ar: "أبريل 2022 - فبراير 2023", en: "April 2022 - February 2023" },
+                role: { ar: "سكرتير تنفيذي وقانوني", en: "Secretary" },
+                company: { ar: "مكتب الأستاذ محمد حامد الرحيلي للمحاماة", en: "Mohammed Hamed Al-Rahili Lawyer's Office" },
+                tasks: {
+                    ar: [
+                        "تنظيم سير العمل اليومي وتوزيع المهام الإدارية على الموظفين.",
+                        "استقبال الموكلين والرد على استفساراتهم وتنظيم ملفاتهم ومتابعتها عبر برنامج صلاح الجاسم."
+                    ],
+                    en: [
+                        "Organizing daily office operations and distributing administrative tasks among staff.",
+                        "Client reception, answering inquiries, and organizing and tracking client files via the Salah Al-Jassim system."
+                    ]
+                }
+            },
+            {
+                id: 5,
+                categories: ['legal'],
+                current: false,
+                period: { ar: "أبريل 2018 - مارس 2022", en: "April 2018 - March 2022" },
+                role: { ar: "مسؤول قسم التحصيل القضائي / سكرتير", en: "Legal Debt Collection / Secretary" },
+                company: { ar: "مكتب الدكتور ضاري الواوان المحامي", en: "Dr. Dari Al-Wawan Lawyer's Office" },
+                tasks: {
+                    ar: [
+                        "العمل كمسؤول قسم التحصيل القضائي بالمكتب لمحافظ كبرى البنوك وجميع شركات الاتصالات.",
+                        "تنظيم الاجتماعات والمواعيد، وإدارة المكالمات والبريد الإلكتروني، وتنسيق وطباعة ومعالجة الملفات."
+                    ],
+                    en: [
+                        "Department official for debt collection handling portfolios for major banks and all telecom companies.",
+                        "Managing meetings and appointments, handling calls and emails, and full file coordination and printing."
+                    ]
+                }
+            }
+        ];
+
+        // Skills Data
+        const skillsData = [
+            { name: { ar: "نظام صلاح الجاسم لإدارة القضايا والملفات (خبير)", en: "Salah Al-Jassim Legal System (Expert)" }, level: 98, icon: "fa-scale-balanced" },
+            { name: { ar: "إدارة وتنسيق المواقع الإلكترونية والمحتوى (CMS)", en: "Website Administration & Content Management" }, level: 95, icon: "fa-globe" },
+            { name: { ar: "التحصيل القضائي وإجراءات التنفيذ القانوني", en: "Legal Debt Collection & Execution Procedures" }, level: 94, icon: "fa-gavel" },
+            { name: { ar: "إدارة المشاريع والمهام وصناعة القرار", en: "Project & Task Management & Strong Decision Making" }, level: 92, icon: "fa-diagram-project" },
+            { name: { ar: "برامج الأوفيس (MS Word & Excel) وسرعة ودقة الإنجاز", en: "MS Word & Excel (Fast & Accurate)" }, level: 96, icon: "fa-file-excel" },
+            { name: { ar: "حل المشكلات المعقدة والعمل الفردي والجماعي", en: "Complex Problem Solving, Teamwork & Independent Execution" }, level: 93, icon: "fa-lightbulb" }
+        ];
+
+        // Education & Courses Data
+        const educationData = [
+            {
+                type: { ar: "مؤهل جامعي", en: "Bachelor's Degree" },
+                year: "2015",
+                title: { ar: "بكالوريوس العلوم في نظم المعلومات الإدارية", en: "Bachelor of Science in Management Information Systems" },
+                institution: { ar: "أكاديمية الدلتا للعلوم", en: "Delta Academy for Sciences" },
+                icon: "fa-graduation-cap"
+            },
+            {
+                type: { ar: "دبلوم مهني", en: "Professional Diploma" },
+                year: "2022",
+                title: { ar: "دبلوم التمريض الطبي", en: "Diploma in Medical Nursing" },
+                institution: { ar: "أكاديمية المستقبل المشرق", en: "Bright Future Academy" },
+                icon: "fa-notes-medical"
+            },
+            {
+                type: { ar: "دورة تدريبية", en: "Relevant Course" },
+                year: "2018",
+                title: { ar: "دبلومة تنمية الموارد البشرية", en: "Diploma in Human Resources Development" },
+                institution: { ar: "أكاديمية النيل", en: "Nile Academy" },
+                icon: "fa-users-gear"
+            },
+            {
+                type: { ar: "دورة تدريبية", en: "Relevant Course" },
+                year: "2017",
+                title: { ar: "دبلومة اللغة الإنجليزية", en: "Diploma in English Language" },
+                institution: { ar: "أكاديمية هارفست", en: "Harvest Academy" },
+                icon: "fa-language"
+            }
+        ];
+
+        // Render Work Experiences
+        function renderExperiences() {
+            const container = document.getElementById('experienceList');
+            const filtered = currentFilter === 'all' 
+                ? experiences 
+                : experiences.filter(exp => exp.categories.includes(currentFilter));
+
+            container.innerHTML = filtered.map(exp => `
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border ${exp.current ? 'border-gold-500/60 shadow-md' : 'border-slate-200/80 dark:border-slate-800 shadow-sm'} transition-all hover:border-gold-500/60">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <div>
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 dark:text-white">${exp.role[currentLang]}</h3>
+                                ${exp.current ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">${currentLang === 'ar' ? 'الوظيفة الحالية' : 'Current'}</span>` : ''}
+                            </div>
+                            <p class="text-sm font-bold text-gold-600 dark:text-gold-400 mt-0.5 flex items-center gap-2">
+                                <i class="fa-solid fa-building text-xs"></i>
+                                <span>${exp.company[currentLang]}</span>
+                            </p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 text-xs font-bold self-start sm:self-center">
+                            <i class="fa-regular fa-calendar text-gold-500"></i>
+                            <span>${exp.period[currentLang]}</span>
+                        </span>
+                    </div>
+                    <ul class="space-y-2 mt-4 text-sm text-slate-600 dark:text-slate-300">
+                        ${exp.tasks[currentLang].map(task => `
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-gold-500 mt-1 text-xs shrink-0"></i>
+                                <span class="leading-relaxed">${task}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        // Filter Work Experiences
+        function filterExperience(category) {
+            currentFilter = category;
+            document.querySelectorAll('.exp-filter').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = "exp-filter active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white dark:bg-gold-500 dark:text-navy-950 transition-all cursor-pointer";
+                } else {
+                    btn.className = "exp-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-gold-500 transition-all cursor-pointer";
+                }
+            });
+            renderExperiences();
+        }
+
+        // Render Skills
+        function renderSkills() {
+            const container = document.getElementById('skillsGrid');
+            container.innerHTML = skillsData.map(skill => `
+                <div class="space-y-1.5">
+                    <div class="flex justify-between items-center text-sm font-bold">
+                        <span class="flex items-center gap-2 text-navy-900 dark:text-slate-100">
+                            <i class="fa-solid ${skill.icon} text-gold-500 w-4 text-center"></i>
+                            <span>${skill.name[currentLang]}</span>
+                        </span>
+                        <span class="text-xs font-extrabold text-gold-600 dark:text-gold-400">${skill.level}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-navy-800 to-gold-500 dark:from-gold-600 dark:to-gold-400 rounded-full transition-all duration-700" style="width: ${skill.level}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Education & Courses
+        function renderEducation() {
+            const container = document.getElementById('educationGrid');
+            container.innerHTML = educationData.map(edu => `
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-start gap-4 gold-border-glow transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid ${edu.icon} text-xl"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300">${edu.type[currentLang]}</span>
+                            <span class="text-xs font-extrabold text-gold-600 dark:text-gold-400">${edu.year}</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-navy-900 dark:text-white leading-snug">${edu.title[currentLang]}</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">${edu.institution[currentLang]}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle Arabic / English Language
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const htmlEl = document.documentElement;
+            htmlEl.setAttribute('lang', currentLang);
+            htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            
+            document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) {
+                    el.textContent = i18n[currentLang][key];
+                }
+            });
+
+            renderExperiences();
+            renderSkills();
+            renderEducation();
+        }
+
+        // Toggle Dark / Light Mode
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                icon.className = 'fa-solid fa-moon text-base';
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlEl.classList.add('dark');
+                icon.className = 'fa-solid fa-sun text-base';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Toast Notification Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // Fallback if photo.jpg is not found in folder
+        function handleProfileImageError() {
+            const savedPhoto = localStorage.getItem('hossam_profile_photo');
+            const img = document.getElementById('profileImg');
+            const monogram = document.getElementById('profileMonogram');
+            if (savedPhoto) {
+                img.src = savedPhoto;
+            } else {
+                img.style.display = 'none';
+                monogram.classList.remove('hidden');
+                monogram.classList.add('flex');
+            }
+        }
+
+        // Preview & Persist Local Photo in localStorage
+        function previewLocalPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const img = document.getElementById('profileImg');
+                const monogram = document.getElementById('profileMonogram');
+                img.src = dataUrl;
+                img.style.display = 'block';
+                monogram.classList.add('hidden');
+                monogram.classList.remove('flex');
+                try {
+                    localStorage.setItem('hossam_profile_photo', dataUrl);
+                } catch (err) {
+                    console.warn('Image too large for localStorage persistence');
+                }
+                showToast(i18n[currentLang].toastPhotoUpdated);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Flip 3D Business Card
+        function flipBusinessCard() {
+            isCardFlipped = !isCardFlipped;
+            const inner = document.getElementById('businessCardInner');
+            if (isCardFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        // Resolve Active Live URL cleanly
+        function getResolvedLiveUrl() {
+            const inputVal = document.getElementById('customUrlInput').value.trim();
+            if (inputVal) return inputVal;
+            const href = window.location.href;
+            if (href.startsWith('http://') || href.startsWith('https://')) {
+                return href;
+            }
+            return DEFAULT_FALLBACK_URL;
+        }
+
+        // Generate / Update QR Codes (Standalone + Business Card Back)
+        function generateQR(url) {
+            const qrContainer = document.getElementById('qrcode');
+            const cardQrContainer = document.getElementById('cardQrFront');
+            qrContainer.innerHTML = '';
+            cardQrContainer.innerHTML = '';
+            
+            const targetUrl = url && url.trim() !== '' ? url.trim() : getResolvedLiveUrl();
+            const urlDisplay = document.getElementById('cardUrlDisplay');
+            if (urlDisplay) urlDisplay.textContent = targetUrl;
+            
+            try {
+                qrInstance = new QRCode(qrContainer, {
+                    text: targetUrl,
+                    width: 185,
+                    height: 185,
+                    colorDark: "#0B192C",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+
+                cardQrInstance = new QRCode(cardQrContainer, {
+                    text: targetUrl,
+                    width: 125,
+                    height: 125,
+                    colorDark: "#060B19",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (err) {
+                console.error("QR Generation error:", err);
+            }
+        }
+
+        function updateQRCode() {
+            const inputVal = document.getElementById('customUrlInput').value;
+            generateQR(inputVal);
+            showToast(i18n[currentLang].toastQrUpdated);
+        }
+
+        // Render & Download High-Resolution Print-Ready Business Card PNG (1050x600)
+        function downloadLuxuryBusinessCard() {
+            const canvas = document.getElementById('bizCardExportCanvas');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Background Royal Navy Gradient
+            const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+            bgGrad.addColorStop(0, '#060B19');
+            bgGrad.addColorStop(0.5, '#0B192C');
+            bgGrad.addColorStop(1, '#162844');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Outer Gold Border & Bottom Gold Accent Bar
+            ctx.strokeStyle = '#C59B27';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(16, 16, w - 32, h - 32);
+
+            const goldGrad = ctx.createLinearGradient(0, 0, w, 0);
+            goldGrad.addColorStop(0, '#A37E1B');
+            goldGrad.addColorStop(0.5, '#E2B842');
+            goldGrad.addColorStop(1, '#A37E1B');
+            ctx.fillStyle = goldGrad;
+            ctx.fillRect(16, h - 28, w - 32, 12);
+
+            // Monogram Badge 'HK'
+            ctx.fillStyle = '#C59B27';
+            ctx.beginPath();
+            ctx.roundRect(60, 60, 84, 84, 18);
+            ctx.fill();
+
+            ctx.fillStyle = '#060B19';
+            ctx.font = 'bold 36px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('HK', 102, 104);
+
+            // Arabic Header (Right Aligned)
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#E2B842';
+            ctx.font = 'bold 32px "Cairo", sans-serif';
+            ctx.fillText('حسام عبدالمعز كمال', w - 60, 88);
+
+            ctx.fillStyle = '#CBD5E1';
+            ctx.font = '600 20px "Cairo", sans-serif';
+            ctx.fillText('سكرتير تنفيذي ومسؤول مواقع إلكترونية', w - 60, 128);
+
+            // English Name & Title (Left Aligned)
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('HOSSAM ABDELMOEZ KAMAL', 60, 245);
+
+            ctx.fillStyle = '#E2B842';
+            ctx.font = '600 23px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Executive Secretary & Website Administrator', 60, 290);
+
+            // Divider Line
+            ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(60, 345);
+            ctx.lineTo(w - 280, 345);
+            ctx.stroke();
+
+            // Contact Info Rows
+            ctx.fillStyle = '#E2E8F0';
+            ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Phone / WhatsApp:  +965 51651302', 60, 400);
+            ctx.fillText('Email:  hossmabdelazez@gmail.com', 60, 445);
+            ctx.fillText('Location:  Salmiya, Hawally - Kuwait', 60, 490);
+
+            // Draw Scannable QR Code Box on Bottom-Right
+            const qrCanvas = document.querySelector('#qrcode canvas');
+            if (qrCanvas) {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath();
+                ctx.roundRect(w - 245, 330, 185, 185, 18);
+                ctx.fill();
+
+                ctx.drawImage(qrCanvas, w - 232, 343, 159, 159);
+
+                ctx.fillStyle = '#E2B842';
+                ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('SCAN DIGITAL CV', w - 152, 535);
+            }
+
+            // Trigger PNG Download
+            const link = document.createElement('a');
+            link.download = 'Hossam-Kamal-Business-Card.png';
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast(i18n[currentLang].toastCardDownloaded);
+        }
+
+        // Download QR Code as High-Res PNG
+        function downloadQRImage() {
+            const qrContainer = document.getElementById('qrcode');
+            const canvas = qrContainer.querySelector('canvas');
+            const img = qrContainer.querySelector('img');
+            
+            let dataUrl = '';
+            if (canvas) {
+                dataUrl = canvas.toDataURL('image/png');
+            } else if (img && img.src) {
+                dataUrl = img.src;
+            }
+
+            if (dataUrl) {
+                const link = document.createElement('a');
+                link.href = dataUrl;
+                link.download = 'Hossam-Kamal-CV-QR.png';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast(i18n[currentLang].toastQrDownloaded);
+            }
+        }
+
+        // Copy Live or Custom URL to Clipboard (using safe fallback for iframes)
+        function copyProfileLink() {
+            const textToCopy = getResolvedLiveUrl();
+            
+            const tempInput = document.createElement('input');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            
+            showToast(i18n[currentLang].toastCopied);
+        }
+
+        // Generate & Download UTF-8 Digital Contact Card (.vcf) including Live Website URL
+        function downloadVCard() {
+            const liveUrl = getResolvedLiveUrl();
+            const vcard = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Kamal;Hossam;Abdelmoez;;',
+                'FN:Hossam Abdelmoez Kamal',
+                'ORG:Al-Haq Legal Group',
+                'TITLE:Executive Secretary & Website Administrator',
+                'TEL;TYPE=CELL,VOICE:+96551651302',
+                'EMAIL;TYPE=PREF,INTERNET:hossmabdelazez@gmail.com',
+                `URL:${liveUrl}`,
+                'ADR;TYPE=WORK:;;Salmiya;Hawally;;Kuwait',
+                'END:VCARD'
+            ].join('\r\n');
+
+            const blob = new Blob(['\uFEFF' + vcard], { type: 'text/vcard;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Hossam_Abdelmoez_Kamal.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast(i18n[currentLang].toastVcardDownloaded);
+        }
+
+        // Initialize Page on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').className = 'fa-solid fa-sun text-base';
+            }
+
+            // Restore saved photo if user previously uploaded one locally
+            const savedPhoto = localStorage.getItem('hossam_profile_photo');
+            if (savedPhoto) {
+                document.getElementById('profileImg').src = savedPhoto;
+            }
+
+            renderExperiences();
+            renderSkills();
+            renderEducation();
+
+            // Auto-detect live hosted URL vs local file/preview
+            const currentHref = window.location.href;
+            const urlInput = document.getElementById('customUrlInput');
+            if (currentHref.startsWith('http://') || currentHref.startsWith('https://')) {
+                urlInput.value = currentHref;
+                generateQR(currentHref);
+            } else {
+                urlInput.placeholder = DEFAULT_FALLBACK_URL;
+                generateQR(DEFAULT_FALLBACK_URL);
+            }
+        });
+    </script>
+</body>
+</html>
